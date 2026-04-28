@@ -45,6 +45,9 @@ FORWARD DECLARATIONS
 
 namespace JSBSim {
     
+  class FGTable;
+class Element;
+class FGPropertyManager;
 class Element;
     
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -220,6 +223,7 @@ class Element;
 class FGLinearActuator : public FGFCSComponent
 {
 public:
+
   /** Constructor.
       @param fcs a pointer to the parent FGFCS object.
       @param element a pointer to the configuration file node. */

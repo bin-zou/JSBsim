@@ -623,7 +623,9 @@ public:
   void AddTemplateFunc(const std::string& name, Element* el) {
     TemplateFunctions[name] = std::make_shared<FGTemplateFunc>(this, el);
   }
+ void FGFDMExec::CreateProrulsion(void);//去掉发动机
 
+  void FGFDMExec::CreateGroundReactions(int n);	//2.11
   auto GetRandomGenerator(void) const { return RandomGenerator; }
 
   int  SRand(void) const { return RandomSeed; }
@@ -663,6 +665,8 @@ private:
   FGPropulsion* Propulsion;
   FGAerodynamics* Aerodynamics;
   FGGroundReactions* GroundReactions;
+
+
   FGExternalReactions* ExternalReactions;
   FGBuoyantForces* BuoyantForces;
   FGMassBalance* MassBalance;

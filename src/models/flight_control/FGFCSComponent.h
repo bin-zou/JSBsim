@@ -108,6 +108,7 @@ protected:
   std::string Name;
   double Input;
   double Output;
+  double clipmax, clipmin;
   double delay_time;
   unsigned int delay;
   int index;

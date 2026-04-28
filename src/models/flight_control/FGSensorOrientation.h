@@ -90,8 +90,8 @@ public:
     }
 
     if (axis == 0) {
-      FGXMLLogging log(element, LogLevel::WARN);
-      log << "  Incorrect/no axis specified for this sensor; assuming X axis\n";
+      // FGXMLLogging log(element, LogLevel::WARN);
+      // log << "  Incorrect/no axis specified for this sensor; assuming X axis\n";
       axis = 1;
     }
 

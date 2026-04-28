@@ -181,12 +181,18 @@ public:
   void SetActiveEngine(int engine);
   void SetFuelFreeze(bool f);
   const FGMatrix33& CalculateTankInertias(void);
-
+  bool FGPropulsion::CreateEngine(Element* el);//去掉发动机
   struct FGEngine::Inputs in;
 
 private:
   std::vector<std::shared_ptr<FGEngine>> Engines;
   std::vector<std::shared_ptr<FGTank>>   Tanks;
+   unsigned int numSelectedFuelTanks;
+  unsigned int numSelectedOxiTanks;
+  unsigned int numFuelTanks;
+  unsigned int numOxiTanks;
+  unsigned int numEngines; //by bin
+  unsigned int numTanks;
   int ActiveEngine;
   FGColumnVector3 vForces;
   FGColumnVector3 vMoments;
@@ -196,12 +202,13 @@ private:
   bool refuel;
   bool dump;
   bool FuelFreeze;
+  bool IsBound;
   double TotalFuelQuantity;
   double TotalOxidizerQuantity;
   double DumpRate;
   double RefuelRate;
   void ConsumeFuel(FGEngine* engine);
-
+  bool HaveTurbineEngine; 
   bool ReadingEngine;
 
   void bind();

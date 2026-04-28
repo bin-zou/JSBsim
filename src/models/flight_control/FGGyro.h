@@ -50,7 +50,7 @@ namespace JSBSim {
 
 class FGFCS;
 class FGPropagate;
-
+class FGAccelerations;
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 CLASS DOCUMENTATION
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
@@ -109,11 +109,13 @@ class FGGyro  : public FGSensor, public FGSensorOrientation
 public:
   FGGyro(FGFCS* fcs, Element* element);
   ~FGGyro();
-
+  void FGGyro::SetGyroAxis(char Axis); 
+  void FGGyro::SetGyroOrientation(double data[]);
   bool Run (void) override;
 
 private:
   std::shared_ptr<FGPropagate> Propagate;
+  std::shared_ptr<FGAccelerations> Accelerations;//以新的语法类型定义函数
   FGColumnVector3 Rates;
   FGColumnVector3 vRates;
   void CalculateTransformMatrix(void);

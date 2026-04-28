@@ -38,13 +38,15 @@ INCLUDES
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
 
 #include <memory>
-
+#include "FGSensor.h"
+#include "math/FGColumnVector3.h"
+#include "FGSensorOrientation.h"
 #include "FGSensorOrientation.h"
 
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 FORWARD DECLARATIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
-
+#define ID_ACCELEROMETER "$Id: FGAccelerometer.h,v 1.9 2015/03/07 18:48:22 bcoconni Exp $"
 namespace JSBSim {
 
 class FGFCS;
@@ -133,8 +135,11 @@ class FGAccelerometer  : public FGSensor, public FGSensorOrientation
 public:
   FGAccelerometer(FGFCS* fcs, Element* element);
   ~FGAccelerometer();
-
-  bool Run (void) override;
+ bool Run (void);  //声明Run函数
+  
+ void FGAccelerometer::SetAccelerometerOrientation(double data[]);
+  void FGAccelerometer::SetAccelerometerAxis(char Axis); 
+  void FGAccelerometer::SetAccelerometerLocation(double data[]);
 
 private:
   std::shared_ptr<FGPropagate> Propagate;
@@ -143,6 +148,10 @@ private:
   FGColumnVector3 vLocation;
   FGColumnVector3 vRadius;
   FGColumnVector3 vAccel;
+
+   FGColumnVector3 aaa;
+
+  FGColumnVector3 bbb;
   
   void Debug(int from) override;
 };

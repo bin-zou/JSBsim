@@ -70,8 +70,8 @@ FGAccelerations::FGAccelerations(FGFDMExec* fdmex)
 {
   Debug(0);
   Name = "FGAccelerations";
-  gravTorque = false;
-
+  // gravTorque = false;
+gravTorque = true;
   vPQRidot.InitMatrix();
   vUVWidot.InitMatrix();
   vUVWdot.InitMatrix();
@@ -348,9 +348,9 @@ void FGAccelerations::bind(void)
   PropertyManager->Tie("accelerations/qdot-rad_sec2", this, eQ, &FGAccelerations::GetPQRdot);
   PropertyManager->Tie("accelerations/rdot-rad_sec2", this, eR, &FGAccelerations::GetPQRdot);
 
-  PropertyManager->Tie("accelerations/pidot-rad_sec2", this, eP, &FGAccelerations::GetPQRidot);
+ /* PropertyManager->Tie("accelerations/pidot-rad_sec2", this, eP, &FGAccelerations::GetPQRidot);
   PropertyManager->Tie("accelerations/qidot-rad_sec2", this, eQ, &FGAccelerations::GetPQRidot);
-  PropertyManager->Tie("accelerations/ridot-rad_sec2", this, eR, &FGAccelerations::GetPQRidot);
+  PropertyManager->Tie("accelerations/ridot-rad_sec2", this, eR, &FGAccelerations::GetPQRidot);*/ //by bin
 
   PropertyManager->Tie("accelerations/udot-ft_sec2", this, eU, &FGAccelerations::GetUVWdot);
   PropertyManager->Tie("accelerations/vdot-ft_sec2", this, eV, &FGAccelerations::GetUVWdot);

@@ -47,7 +47,12 @@ INCLUDES
 #include <chrono>
 
 #include "JSBSim_API.h"
+// #include "input_output/string_utilities.h"
 
+#ifndef M_PI
+#  define M_PI 3.14159265358979323846
+#endif
+#define IDENT(a,b)	 static const char* const (a)[] = {b,(a)[0]}
 #ifndef M_PI
 #  define M_PI 3.14159265358979323846
 #endif
@@ -57,7 +62,6 @@ FORWARD DECLARATIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
 
 namespace JSBSim {
-
 class JSBSIM_API BaseException : public std::runtime_error {
   public:
     using std::runtime_error::runtime_error;

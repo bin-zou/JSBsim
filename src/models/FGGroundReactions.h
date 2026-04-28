@@ -120,7 +120,47 @@ public:
   std::vector <LagrangeMultiplier*>* GetMultipliersList(void) { return &multipliers; }
 
   FGLGear::Inputs in;
+  int TouchingFlag;/////by hua
+   int DamageState;//by hua
 
+   	FGColumnVector3 vForcesGear1;//获取地面对起落架支持力lGear[0]
+	FGColumnVector3 vForcesGear2;//lGear[1]
+	FGColumnVector3 vForcesGear3;//lgear[2]
+
+	double GetSteerDeg(void) const { double SteerDeg;SteerDeg=lGear[0]->GetSteerAngleDeg(); return SteerDeg; }
+
+	void GetLGearData(int idx,double GearData[]) //by hua
+	{	FGLGear *gear = lGear[idx].get();  //因指针修改为智能指针，修改用法
+		if (lGear[idx]->IsBogey()) 
+		{	if(gear->GetWOW()) GearData[0] = 1.0; else GearData[0] = 0.0; //1.0表示轮子触地
+			GearData[1] = gear->GetCompLen();
+			GearData[2] = gear->GetCompVel();
+			GearData[3] = gear->GetCompForce();
+			GearData[4] = gear->GetWheelSideForce();
+			GearData[5] = gear->GetWheelRollForce();
+			GearData[6] = gear->GetBodyXForce();
+			GearData[7] = gear->GetBodyYForce();
+			GearData[8] = gear->GetWheelVel(eX);
+			GearData[9] = gear->GetWheelVel(eY);
+			GearData[10] = gear->GetWheelRollVel();
+			GearData[11] = gear->GetWheelSideVel();
+			GearData[12] = gear->GetWheelSlipAngle();
+
+			GearData[13] = gear->GetBodyLocation(1);//获取起落架机体系位置
+			GearData[14] = gear->GetBodyLocation(2);
+			GearData[15] = gear->GetBodyLocation(3);
+
+	}else{
+			if(gear->GetWOW()) GearData[0] = 1.0; else GearData[0] = 0.0; //1.0表示结构触地 
+			GearData[1] = gear->GetCompLen();
+			GearData[2] = gear->GetCompVel();
+			GearData[3] = gear->GetCompForce();
+	}}
+
+  bool Create(int n);			//2.11 yzq
+  FGLGear* pLGear[10];			//yzq  起落架个数
+  FGLGear** GetFGLGear(int i)         {return (pLGear+i);}//yzq
+ 
 private:
   std::vector <std::shared_ptr<FGLGear>> lGear;
   FGColumnVector3 vForces;

@@ -125,6 +125,11 @@ public:
   ~FGMagnetometer();
 
   bool Run (void) override;
+
+   void FGMagnetometer::SetMagnetometerAxis(char Axis);
+  void FGMagnetometer::SetMagnetometerOrientation(double data[]);
+  void FGMagnetometer::SetMagnetometerLocation(double data[]);
+  double FGMagnetometer::GetMagVariation(void);
   void ResetPastStates(void) override;
 
 private:
@@ -143,6 +148,7 @@ private:
   unsigned int counter;
   const unsigned int INERTIAL_UPDATE_RATE;
 
+  double magvar;
   void Debug(int from) override;
 };
 }

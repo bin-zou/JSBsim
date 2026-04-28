@@ -248,6 +248,103 @@ FGLGear::~FGLGear()
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+void FGLGear::SetLGearData(double data[])		//yzq
+{
+  name = "Gear";
+  eContactType = ctBOGEY;
+
+  PropertyManager = fdmex->GetPropertyManager().get();
+
+  fStrutForce = 0;
+
+  dynamicFCoeff = 0.5;//data[0];	//"dynamic_friction"
+  staticFCoeff  = 0.8;//data[1];	//"static_friction"
+  
+  if(data[0]!=0.0)                                //mt
+  {
+	  if(data[0]==1)
+	      rollingFCoeff = 0.015;
+	  else
+		  rollingFCoeff = 0.025;
+  }
+  else
+	  rollingFCoeff = 0.02;	        //"rolling_friction"
+
+  //isRetractable = data[3]>0.0?true:false;	//"retractable" 是否可收放 
+  isRetractable = true;
+
+  maxSteerAngle = data[1];	//"max_steer", "DEG"
+  if (maxSteerAngle == 360) //万向轮
+  {	
+    eSteerType = stCaster;
+    Castered = true;
+  }
+  else if (maxSteerAngle == 0.0) 
+  {
+    eSteerType = stFixed;
+  }
+  else
+    eSteerType = stSteer;
+
+  GroundReactions = fdmex->GetGroundReactions().get();
+  ForceY_Table = 0;		//"CORNERING_COEFF" 转角系数表，若用户不提供，则根据公式计算
+  
+  vXYZn(1) = data[2];	//"location","IN",必须有，否则应退出
+  vXYZn(2) = data[3];
+  vXYZn(3) = data[4];
+  SetTransformType(FGForce::tCustom);
+
+  kSpring = data[5];		//"spring_coeff", "LBS/FT"
+
+  eDampType = dtLinear;	//	默认为dtLinear
+  bDamp   =  data[6];		//"damping_coeff", "LBS/FT/SEC"
+
+  bDampRebound   = bDamp;	//"damping_coeff_rebound"
+  eDampTypeRebound = eDampType;
+
+    switch(int(data[7]))
+  {
+	case 1:
+		eBrakeGrp = bgLeft;
+		break;
+	case 2:
+		eBrakeGrp = bgRight;
+		break;
+	case 3:
+		eBrakeGrp = bgCenter;
+		break;
+	default:
+		eBrakeGrp = bgNone;
+		break;
+  }
+
+    mTGear(1,1) = 1.;
+    mTGear(2,2) = 1.;
+    mTGear(3,3) = 1.;
+
+
+
+// Add some AI here to determine if gear is located properly according to its
+// brake group type ??
+
+  useFCSGearPos = false;
+  //ReportEnable = true;
+  ReportEnable = 1;
+
+  TakeoffReported = LandingReported = false;
+
+  // Set Pacejka terms
+
+  Stiffness = 0.06;
+  Shape = 2.8;
+  Peak = staticFCoeff;
+  Curvature = 1.03;
+  
+  ResetToIC();
+
+  Debug(0);
+}
+
 void FGLGear::ResetToIC(void)
 {
   GearPos  = 1.0;

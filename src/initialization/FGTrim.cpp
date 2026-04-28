@@ -232,6 +232,8 @@ bool FGTrim::DoTrim(void) {
     //FGLogging log(LogLevel::INFO);
     //log << current_axis << "  " << TrimAxes[current_axis]->GetStateName()
     //<< "  " << TrimAxes[current_axis]->GetControlName()<< "\n";
+TrimAxes[current_axis].SetTolerance(Tolerance);  //by hua 修改精度
+
     xlo=TrimAxes[current_axis].GetControlMin();
     xhi=TrimAxes[current_axis].GetControlMax();
     TrimAxes[current_axis].SetControl((xlo+xhi)/2);
@@ -841,7 +843,8 @@ void FGTrim::SetMode(TrimMode tt) {
         }
         TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tWdot,tAlpha));
         TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tUdot,tThrottle ));
-        TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tQdot,tPitchTrim ));
+        // TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tQdot,tPitchTrim ));
+        TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tQdot,tElevator ));		//by hua
         //TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tHmgt,tBeta ));
         TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tVdot,tPhi ));
         TrimAxes.push_back(FGTrimAxis(fdmex,&fgic,tPdot,tAileron ));

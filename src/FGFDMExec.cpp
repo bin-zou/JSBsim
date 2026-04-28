@@ -573,6 +573,7 @@ void FGFDMExec::LoadInputs(unsigned int idx)
     Aircraft->in.GroundMoment  = GroundReactions->GetMoments();
     Aircraft->in.ExternalMoment = ExternalReactions->GetMoments();
     Aircraft->in.BuoyantMoment = BuoyantForces->GetMoments();
+    	Aircraft->in.Tw2b          = Auxiliary->GetTw2b();      //by hua 
     break;
   case eAccelerations:
     Accelerations->in.J        = MassBalance->GetJ();
@@ -842,8 +843,8 @@ bool FGFDMExec::LoadModel(const string& model, bool addModelToPath)
 
   FullAircraftPath = AircraftPath;
   if (addModelToPath) FullAircraftPath.append(model);
-  aircraftCfgFileName = FullAircraftPath/(model + ".xml");
-
+   aircraftCfgFileName = FullAircraftPath/(model + ".xml").c_str();
+//aircraftCfgFileName =   model + ".xml";//by hua
   if (modelLoaded) {
     DeAllocate();
     Allocate();
@@ -1072,7 +1073,43 @@ bool FGFDMExec::LoadModel(const string& model, bool addModelToPath)
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ void FGFDMExec::CreateProrulsion(void)//去掉发动机
+  {
+	  bool result =false;
+	  Element* element = new Element("propulsion");
 
+	  if(element)
+	  {
+      auto propulsion =
+        std::dynamic_pointer_cast<JSBSim::FGPropulsion>(Models[ePropulsion]);
+
+      result = propulsion->CreateEngine(element);
+
+      for (unsigned int i = 0; i < propulsion->GetNumEngines(); i++)
+      {
+        auto fcs =
+          std::dynamic_pointer_cast<JSBSim::FGFCS>(Models[eSystems]);
+
+        fcs->AddThrottle();
+      }
+	  }
+  }
+
+  //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    
+  void FGFDMExec::CreateGroundReactions(int n)	//2.11 yzq
+  {
+	  bool result =false;
+	  Element* element = new Element("ground_reactions");
+    if (element) {
+      auto gr =
+        std::dynamic_pointer_cast<JSBSim::FGGroundReactions>(Models[eGroundReactions]);
+
+      result = gr->Create(n);
+    } 
+  }
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 string FGFDMExec::GetPropulsionTankReport() const
 {
   return Propulsion->GetPropulsionTankReport();
@@ -1348,13 +1385,13 @@ void FGFDMExec::DoTrim(int mode)
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-void FGFDMExec::DoLinearization(int)
-{
-  double dt0 = this->GetDeltaT();
-  FGLinearization lin(this);
-  lin.WriteScicoslab();
-  this->Setdt(dt0);
-}
+// void FGFDMExec::DoLinearization(int)
+// {
+//   double dt0 = this->GetDeltaT();
+//   FGLinearization lin(this);
+//   lin.WriteScicoslab();
+//   this->Setdt(dt0);
+// }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

@@ -73,6 +73,9 @@ bool FGGroundReactions::InitModel(void)
   vMoments.InitMatrix();
   DsCmd = 0.0;
 
+ TouchingFlag=0;/////by hua
+   DamageState=0;
+
   multipliers.clear();
 
   for (auto& gear: lGear)
@@ -104,7 +107,8 @@ bool FGGroundReactions::Run(bool Holding)
     vForces  += gear->GetBodyForces();
     vMoments += gear->GetMoments();
   }
-
+  if(vForces(1)!=0||vForces(1)!=0||vForces(1)!=0) TouchingFlag=1;//by hua
+  else  TouchingFlag=0;
   RunPostFunctions();
 
   return false;
@@ -157,6 +161,32 @@ bool FGGroundReactions::Load(Element* document)
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+bool FGGroundReactions::Create(int n)  //2.11 yzq
+{
+  int num=0;
+
+  Name = "Ground Reactions Model: " ;
+
+  Debug(2);
+
+  // Perform base class Pre-Load
+
+  lGear.resize(n);
+  Element* contact_element = new Element("contact");
+  for (unsigned int idx=0; idx<n; idx++) {
+    lGear[idx] = std::make_shared<FGLGear>(contact_element, FDMExec, num++, in);
+	pLGear[idx+1] = lGear[idx].get();
+  }
+
+  for (unsigned int i=0; i<lGear.size();i++) lGear[i]->bind();
+
+  //PostLoad(document, PropertyManager);
+
+  return true;
+}
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 string FGGroundReactions::GetGroundReactionStrings(string delimeter) const
 {
   std::ostringstream buf;

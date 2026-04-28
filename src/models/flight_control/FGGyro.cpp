@@ -39,7 +39,10 @@ INCLUDES
 
 #include "FGGyro.h"
 #include "models/FGFCS.h"
-
+#include "models/FGAccelerations.h"
+#include "input_output/FGXMLElement.h"
+#define DEG_TO_RAD 0.017453292519943295769236907684886				//度到弧度的转化
+#define RAD_TO_DEG 57.295779513082320876798154814105				//弧度到度的转化
 using namespace std;
 
 namespace JSBSim {
@@ -53,7 +56,7 @@ FGGyro::FGGyro(FGFCS* fcs, Element* element)
     FGSensorOrientation(element)
 {
   Propagate = fcs->GetExec()->GetPropagate();
-
+Accelerations = fcs->GetExec()->GetAccelerations();
   Debug(0);
 }
 
@@ -65,7 +68,36 @@ FGGyro::~FGGyro()
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+void FGGyro::SetGyroAxis(char Axis) 
+{
+	 if (Axis == 'X' || Axis == 'x') {
+        axis = 1;
+      } else if (Axis == 'Y' || Axis == 'y') {
+        axis = 2;
+      } else if (Axis == 'Z' || Axis == 'z') {
+        axis = 3;
+      }
+	  else{
+ 		std::cerr << "  Incorrect/no axis specified for this sensor; assuming X axis" << std::endl;
+	    axis = 1;
+	  }
+  	  /*else if (!Axis) {
+      std::cerr << "  Incorrect/no axis specified for this sensor; assuming X axis" << std::endl;
+	  axis = 1;}*/
+}
 
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGGyro::SetGyroOrientation(double data[]) 
+{
+	vOrient(1) = data[0] * DEG_TO_RAD;//DEG TO RAD滚转
+	vOrient(2) = data[2] * DEG_TO_RAD;//俯仰
+	vOrient(3) = -data[1] * DEG_TO_RAD;//偏航，苏联系与欧美系偏航角反向，故加-
+
+	CalculateTransformMatrix();
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 bool FGGyro::Run(void )
 {
   // There is no input assumed. This is a dedicated rotation rate sensor.

@@ -118,6 +118,43 @@ FGActuator::FGActuator(FGFCS* fcs, Element* element)
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+void FGActuator::SetActuatorData(double data[]) 
+{
+  double lag = data[0];
+	double denom = 2.00 + dt*lag;
+    ca = dt*lag / denom;
+    cb = (2.00 - dt*lag) / denom;  //类型转换保证类型相同
+
+	//bias = data[1];
+	deadband_width = data[1];
+	//hysteresis_width = data[3];
+	delay = data[2];
+
+//	ratelimit = data[5];
+	ratelimitincr = data[3];
+	ratelimitdecr = data[3];
+
+	clipmin = data[4];
+	clipmax = data[5];
+	if(clipmin != 0 || clipmax != 0)
+		clip = true;
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGActuator::SetActuatorInput(double input) 
+{
+	ActuatorInput = input;
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+double FGActuator::GetActuatorOutput(void) 
+{
+	return Output;
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 FGActuator::~FGActuator()
 {
@@ -144,8 +181,8 @@ void FGActuator::ResetPastStates(void)
 
 bool FGActuator::Run(void )
 {
-  Input = InputNodes[0]->getDoubleValue();
-
+   //Input = InputNodes[0]->getDoubleValue() * InputSigns[0];//yzq
+  Input = ActuatorInput;//yzq
   if( fcs->GetTrimStatus() ) initialized = 0;
 
   if (fail_zero) Input = 0;
@@ -162,7 +199,8 @@ bool FGActuator::Run(void )
     Output = PreviousOutput;
   } else {
     if (lag)                Lag();        // models actuator lag
-    if (rate_limit_incr != 0 || rate_limit_decr != 0) RateLimit();  // limit the actuator rate
+       //if (rate_limit_incr != 0 || rate_limit_decr != 0) RateLimit();  // limit the actuator rate
+	if(ratelimitincr!=0.0 || ratelimitdecr!=0.0 )		RateLimit();  //yzq
     if (deadband_width != 0.0)   Deadband();
     if (hysteresis_width != 0.0) Hysteresis();
     if (bias != 0.0)             Bias();       // models a finite bias
@@ -248,13 +286,13 @@ void FGActuator::RateLimit(void)
   double input = Output;
   if ( initialized ) {
     double delta = input - PreviousRateLimOutput;
-    if (rate_limit_incr) {
-      double rate_limit = rate_limit_incr->GetValue();
+    if (ratelimitincr) {
+      double rate_limit = ratelimitincr;
       if (delta > dt * rate_limit)
         Output = PreviousRateLimOutput + rate_limit * dt;
     }
-    if (rate_limit_decr) {
-      double rate_limit = -rate_limit_decr->GetValue();
+    if (ratelimitdecr) {
+      double rate_limit = -ratelimitdecr;
       if (delta < dt * rate_limit)
         Output = PreviousRateLimOutput + rate_limit * dt;
     }

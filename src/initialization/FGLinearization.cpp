@@ -23,7 +23,7 @@
 
 namespace JSBSim {
 
-FGLinearization::FGLinearization(FGFDMExec * fdm)
+FGLinearization::FGLinearization(FGFDMExec * fdm, int mode,double SS[500])
     : aircraft_name(fdm->GetAircraft()->GetAircraftName())
 {
     FGStateSpace ss(fdm);
@@ -81,6 +81,45 @@ FGLinearization::FGLinearization(FGFDMExec * fdm)
     x_units = ss.x.getUnit();
     u_units = ss.u.getUnit();
     y_units = ss.y.getUnit();
+    int k = 0;
+
+	for(int i=0;i<12;i++)		//bu hua     A
+	{
+		for(int j=0;j<12;j++)
+		{
+			SS[k] =A[i][j];
+			k++;
+				
+		}
+	}
+
+	for(int i=0;i<12;i++)		//bu hua    B
+	{
+		for(int j=0;j<4;j++)
+		{
+			SS[k] =B[i][j];	
+			k++;
+		}
+	}
+
+	for(int i=0;i<12;i++)		//bu hua     C
+	{
+		for(int j=0;j<12;j++)
+		{
+			SS[k] =C[i][j];
+			k++;
+				
+		}
+	}
+
+	for(int i=0;i<12;i++)		//bu hua     D
+	{
+		for(int j=0;j<4;j++)
+		{
+			SS[k] =D[i][j];	
+			k++;
+		}
+	}
 }
 
 void FGLinearization::WriteScicoslab() const {

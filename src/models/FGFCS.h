@@ -47,6 +47,12 @@ INCLUDES
 #include "models/FGLGear.h"
 #include "models/FGGroundReactions.h"
 
+#include "models/flight_control/FGSensor.h"
+#include "models\flight_control\FGGyro.h"//yzq
+#include "models\flight_control\FGAccelerometer.h"//yzq
+#include"models\flight_control\FGMagnetometer.h"//yzq16
+#include"models\flight_control\FGActuator.h"//yzq
+
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 FORWARD DECLARATIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
@@ -568,6 +574,19 @@ public:
   bool GetTrimStatus(void) const { return FDMExec->GetTrimStatus(); }
   double GetChannelDeltaT(void) const { return GetDt() * ChannelRate; }
 
+   FGSensor** GetFGSensor(int i)         {return (pSensor+i);}//yzq
+
+  FGGyro**   GetFGGyro  (int i)         {return (pGyro+i);}//yzq
+  
+  FGAccelerometer**   GetFGAccelerometer(int i)         {return (pAccelerometer+i); }//yzq
+  FGMagnetometer**    GetFGMagnetometer(int i)		{return (pMagnetometer+i);}//yzq16
+  FGActuator** GetFGActuator(int i)		{return (pActuator+i);}//yzq
+  
+  void FGFCS::CreateFGSensor(int i);				//yzq11
+  void FGFCS::CreateFGGyro(int i);					//yzq11
+  void FGFCS::CreateFGAccelerometer(int i);			//yzq11
+  void FGFCS::CreateFGMagnetometer(int i);			//yzq15
+  void FGFCS::CreateFGActuator(int i);				//yzq11
 private:
   double DaCmd, DeCmd, DrCmd, DfCmd, DsbCmd, DspCmd;
   double DePos[NForms], DaLPos[NForms], DaRPos[NForms], DrPos[NForms];
@@ -587,6 +606,31 @@ private:
   double TailhookPos, WingFoldPos;
   SystemType systype;
   int ChannelRate;
+
+  FGFDMExec* fdmex;
+
+  FGSensor* fgNewSensor;
+  FGSensor* pSensor[50];//yzq  传感器个数
+  int ns;
+
+  FGGyro* fgNewGyro;
+  FGGyro* pGyro[3];//yzq
+  int ng;
+
+  FGAccelerometer* fgNewAccelerometer;//yzq
+  FGAccelerometer* pAccelerometer[3];
+  int na;
+
+  FGMagnetometer* fgNewMagnetometer;//yzq
+  FGMagnetometer* pMagnetometer[3];
+  int nm;
+
+  FGActuator* fgNewActuator;//yzq11
+  FGActuator* pActuator[50];
+  int nact;
+
+  Element* elelmentBackUp;
+
 
   typedef std::vector <FGFCSChannel*> Channels;
   Channels SystemChannels;

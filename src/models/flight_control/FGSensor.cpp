@@ -104,8 +104,8 @@ FGSensor::FGSensor(FGFCS* fcs, Element* element)
     } else {
       NoiseType = ePercent;
       FGLogging log(LogLevel::ERROR);
-      log << "Unknown noise type in sensor: " << Name
-        << "\n  defaulting to PERCENT.\n";
+      // log << "Unknown noise type in sensor: " << Name
+      //   << "\n  defaulting to PERCENT.\n";
     }
     string distribution = element->FindElement("noise")->GetAttributeValue("distribution");
     if (distribution == "UNIFORM") {
@@ -115,8 +115,8 @@ FGSensor::FGSensor(FGFCS* fcs, Element* element)
     } else {
       DistributionType = eUniform;
       FGLogging log(LogLevel::ERROR);
-      log << "Unknown random distribution type in sensor: " << Name
-        << "\n  defaulting to UNIFORM.\n";
+      // log << "Unknown random distribution type in sensor: " << Name
+      //   << "\n  defaulting to UNIFORM.\n";
     }
   }
 
@@ -134,6 +134,13 @@ FGSensor::~FGSensor()
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+double FGSensor::GetSensorOutput(void) 
+{
+	return Output;
+}
+//获取传感器输出 by bin
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 void FGSensor::ResetPastStates(void)
 {
   FGFCSComponent::ResetPastStates();
@@ -145,8 +152,8 @@ void FGSensor::ResetPastStates(void)
 
 bool FGSensor::Run(void)
 {
-  Input = InputNodes[0]->getDoubleValue();
-
+  // Input = InputNodes[0]->getDoubleValue();
+ Input=SensorInput;
   ProcessSensorSignal();
 
   SetOutput();

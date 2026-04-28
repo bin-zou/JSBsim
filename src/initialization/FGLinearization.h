@@ -46,7 +46,7 @@ public:
     /**
      * @param fdmPtr Already configured FGFDMExec instance used to create the new linear model.
      */
-    FGLinearization(FGFDMExec * fdmPtr);
+    FGLinearization(FGFDMExec * fdmPtr, int mode,double SS[500]);
 
     /**
      * Write Scicoslab source file with the state space model to a

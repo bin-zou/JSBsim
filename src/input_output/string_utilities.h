@@ -42,6 +42,7 @@ INCLUDES
 #include <vector>
 
 #include "FGJSBBase.h"
+// static_assert(true, "check");
 
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 CLASS DECLARATION
@@ -63,7 +64,7 @@ class JSBSIM_API InvalidNumber : public BaseException {
 public:
   using BaseException::BaseException;
 };
-};
+}
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

@@ -41,7 +41,7 @@ INCLUDES
 #include "simgear/magvar/coremag.hxx"
 #include "models/FGFCS.h"
 #include "models/FGMassBalance.h"
-
+#define DEG_TO_RAD 0.017453292519943295769236907684886				//度到弧度的转化
 using namespace std;
 
 namespace JSBSim {
@@ -94,7 +94,49 @@ FGMagnetometer::FGMagnetometer(FGFCS* fcs, Element* element)
   Debug(0);
 }
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+void FGMagnetometer::SetMagnetometerAxis(char Axis) 
+{
+	  if (Axis == 'X' || Axis == 'x') {
+        axis = 1;
+      } else if (Axis == 'Y' || Axis == 'y') {
+        axis = 2;
+      } else if (Axis == 'Z' || Axis == 'z') {
+        axis = 3;
+      }else if (!Axis) {
+      std::cerr << "  Incorrect/no axis specified for this sensor; assuming X axis" << std::endl;
+	  axis = 1;}
+}
 
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGMagnetometer::SetMagnetometerOrientation(double data[]) 
+{
+	vOrient(1) = data[0] * DEG_TO_RAD;//DEG TO RAD滚转
+	vOrient(2) = data[2] * DEG_TO_RAD;//俯仰
+	vOrient(3) = -data[1] * DEG_TO_RAD;//偏航，苏联系与欧美系偏航角反向，故加-
+
+	CalculateTransformMatrix();
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGMagnetometer::SetMagnetometerLocation(double data[]) 
+{
+	vLocation(1) =  data[0] * 3.2808399*12;//M TO IN
+	vLocation(2) = -data[2] * 3.2808399*12;
+	vLocation(3) =  data[1] * 3.2808399*12;
+
+	vRadius = MassBalance->StructuralToBody(vLocation);
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+double FGMagnetometer::GetMagVariation(void)	//返回磁差(rad)
+{
+	return magvar;
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 FGMagnetometer::~FGMagnetometer()
 {
   Debug(1);

@@ -91,8 +91,8 @@ FGTrimAnalysisControl::FGTrimAnalysisControl(FGFDMExec* fdex, FGInitialCondition
     control_convert=radtodeg;
     break;
   case taAlpha:
-    control_min=fdmex->GetAerodynamics()->GetAlphaCLMin();
-    control_max=fdmex->GetAerodynamics()->GetAlphaCLMax();
+    control_min=-5*degtorad;//fdmex->GetAerodynamics()->GetAlphaCLMin();		//by hua
+    control_max=20*degtorad;//fdmex->GetAerodynamics()->GetAlphaCLMax();
     if(control_max <= control_min) {
       control_max=20*degtorad;
       control_min=-5*degtorad;

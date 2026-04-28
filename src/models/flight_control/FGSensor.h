@@ -148,6 +148,12 @@ public:
   int GetNoiseRandomSeed(void) const;
   void SetNoiseRandomSeed(int seed);
 
+   double FGSensor::GetSensorOutput(void); //by bin
+   void FGSensor::SetSensorData(double data[],int data1[]);
+   
+  void FGSensor::SetSensorInput(double input) ;
+
+  double SensorInput;
   bool Run (void) override;
   void ResetPastStates(void) override;
 

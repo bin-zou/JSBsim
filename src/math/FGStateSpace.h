@@ -59,7 +59,8 @@ public:
             double f0 = get();
             double dt0 = m_fdm->GetDeltaT();
             double time0 = m_fdm->GetSimTime();
-            m_fdm->Setdt(1./120.);
+            // m_fdm->Setdt(1./120.);
+            m_fdm->Setdt(0.0001);// by hua
             m_fdm->DisableOutput();
             m_fdm->Run();
             double f1 = get();

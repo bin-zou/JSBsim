@@ -82,6 +82,12 @@ FGFCS::FGFCS(FGFDMExec* fdm) : FGModel(fdm), ChannelRate(1)
   GearCmd = GearPos = 1; // default to gear down
   BrakePos.resize(FGLGear::bgNumBrakeGroups);
   TailhookPos = WingFoldPos = 0.0;
+  ns=0;//yzq
+
+  ng=0;
+  na=0;
+  nm=0;
+  nact=0;
 
   bind();
   for (i=0;i<NForms;i++) {
@@ -574,17 +580,39 @@ bool FGFCS::Load(Element* document)
           c1_el->ChangeName("ki");
           if (!c1_el->HasAttribute("type"))
             c1_el->AddAttribute("type", "trap");
-          newChannel->Add(new FGPID(this, component_element));
-        } else if (component_element->GetName() == string("actuator")) {
+          // newChannel->Add(new FGPID(this, component_element));
+        } //newChannel->Add(new FGActuator(this, component_element));
+        else if (component_element->GetName() == string("actuator")) {
           newChannel->Add(new FGActuator(this, component_element));
+			fgNewActuator = new FGActuator(this, component_element);//yzq
+			newChannel->Add(fgNewActuator);		
+			pActuator[nact] = fgNewActuator;
+			nact++;
         } else if (component_element->GetName() == string("sensor")) {
-          newChannel->Add(new FGSensor(this, component_element));
+          //newChannel->Add(new FGSensor(this, component_element));
+			fgNewSensor = new FGSensor(this, component_element);//yzq
+			newChannel->Add(fgNewSensor);		
+			pSensor[ns] = fgNewSensor;
+			ns++;
         } else if (component_element->GetName() == string("accelerometer")) {
-          newChannel->Add(new FGAccelerometer(this, component_element));
+          //newChannel->Add(new FGAccelerometer(this, component_element));//yzq
+		  fgNewAccelerometer=new FGAccelerometer(this, component_element);
+		  newChannel->Add(fgNewAccelerometer);
+		  pAccelerometer[na] = fgNewAccelerometer;
+		  na++;
         } else if (component_element->GetName() == string("magnetometer")) {
-          newChannel->Add(new FGMagnetometer(this, component_element));
+          //newChannel->Add(new FGMagnetometer(this, component_element));
+		  fgNewMagnetometer=new FGMagnetometer(this, component_element);
+		  newChannel->Add(fgNewMagnetometer);
+		  pMagnetometer[na] = fgNewMagnetometer;
+		  nm++;
+
         } else if (component_element->GetName() == string("gyro")) {
-          newChannel->Add(new FGGyro(this, component_element));
+          //newChannel->Add(new FGGyro(this, component_element));//yzq
+		  fgNewGyro=new FGGyro(this, component_element);
+		  newChannel->Add(fgNewGyro);
+		  pGyro[ng] = fgNewGyro;
+		  ng++;
         } else if ((component_element->GetName() == string("waypoint_heading")) ||
                    (component_element->GetName() == string("waypoint_distance")))
         {
@@ -610,9 +638,122 @@ bool FGFCS::Load(Element* document)
     channel_element = document->FindNextElement("channel");
   }
 
-  PostLoad(document, FDMExec);
+
+#if 0
+  //add FGSensor class
+  Name = "System: ";  Name += "Sensor";
+//  Element* channelSensor = document->FindElement("channel");
+  systype = stSystem;
+  {
+	  FGFCSChannel* newChannel = 0;	 
+	  string sChannelName = "sensor0";
+	  newChannel = new FGFCSChannel(this, sChannelName, 0);
+	  SystemChannels.push_back(newChannel);
+
+	  Element* component_element = new Element("sensor");
+	  fgNewSensor = new FGSensor(this, component_element);
+	  newChannel->Add(fgNewSensor);								//modify by zuozhuo
+	  fgNewSensor->SetSensorData();
+
+  }
+#endif
+  PostLoad(document, FDMExec, "");  //by bin
 
   return true;
+}
+
+void FGFCS::CreateFGSensor(int i)
+{
+
+	Name = "System: ";
+	systype = stSystem;
+
+	Name += "Sensor";
+//	Element* channel_element = new Element("channel");
+	FGFCSChannel* newChannel = 0;
+	string sChannelName = "Altitude";
+	int Rate = 0;
+	newChannel = new FGFCSChannel(this, sChannelName, Rate);
+	SystemChannels.push_back(newChannel);
+
+	Element* component_element = new Element("sensor");
+	fgNewSensor = new FGSensor(this, component_element);
+	newChannel->Add(fgNewSensor);		
+	pSensor[i] = fgNewSensor;					//yzq11
+}
+
+
+void FGFCS::CreateFGGyro(int i)//zz   yzq
+{
+	Name = "System: ";
+	systype = stSystem;
+	Name += "Sensor";
+  
+	FGFCSChannel* newChannel = 0;
+	string sChannelName = "Altitude";
+	int Rate = 0;
+	newChannel = new FGFCSChannel(this, sChannelName, Rate);
+	SystemChannels.push_back(newChannel);
+
+	Element* component_element = new Element("sensor");
+	fgNewGyro=new FGGyro(this, component_element);
+	newChannel->Add(fgNewGyro);
+	pGyro[i] = fgNewGyro;
+}
+
+void FGFCS::CreateFGAccelerometer(int i)//zz   yzq
+{
+	Name = "System: ";
+	systype = stSystem;
+	Name += "Sensor";
+	//  Element* channel_element = new Element("channel");
+	FGFCSChannel* newChannel = 0;
+	string sChannelName = "Altitude";
+	int Rate = 0;
+	newChannel = new FGFCSChannel(this, sChannelName, Rate);
+	SystemChannels.push_back(newChannel);
+
+	Element* component_element = new Element("sensor");
+	fgNewAccelerometer=new FGAccelerometer(this, component_element);
+	newChannel->Add(fgNewAccelerometer);
+	pAccelerometer[i] = fgNewAccelerometer;
+}
+
+void FGFCS::CreateFGMagnetometer(int i)//zz   yzq
+{
+	Name = "System: ";
+	systype = stSystem;
+
+	Name += "Sensor";
+//	Element* channel_element = new Element("channel");
+	FGFCSChannel* newChannel = 0;
+	string sChannelName = "Altitude";
+	int Rate = 0;
+	newChannel = new FGFCSChannel(this, sChannelName, Rate);
+	SystemChannels.push_back(newChannel);
+
+	Element* component_element = new Element("sensor");
+	fgNewMagnetometer=new FGMagnetometer(this, component_element);
+	newChannel->Add(fgNewMagnetometer);
+	pMagnetometer[i] = fgNewMagnetometer;
+}
+
+void FGFCS::CreateFGActuator(int i)//zz   yzq
+{
+	Name = "System: ";
+	systype = stSystem;
+	Name += "Sensor";
+//	Element* channel_element = new Element("channel");
+	FGFCSChannel* newChannel = 0;
+	string sChannelName = "Altitude";
+	int Rate = 0;
+	newChannel = new FGFCSChannel(this, sChannelName, Rate);
+	SystemChannels.push_back(newChannel);
+
+	Element* component_element = new Element("sensor");
+	fgNewActuator = new FGActuator(this, component_element);//yzq
+	newChannel->Add(fgNewActuator);		
+	pActuator[i] = fgNewActuator;
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

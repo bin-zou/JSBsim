@@ -98,7 +98,7 @@ void FGStateSpace::numericalJacobian(std::vector< std::vector<double> >  & J, Co
 
             x.set(x0);
 
-            if (m_fdm->GetDebugLevel() > 1)
+            // if (m_fdm->GetDebugLevel() > 1)
             {
                 FGLogging log(LogLevel::DEBUG);
                 log << std::scientific << "\ty:\t" << y.getName(iY) << "\tx:\t"

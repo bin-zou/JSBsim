@@ -464,7 +464,42 @@ bool FGPropulsion::Load(Element* el)
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+bool FGPropulsion::CreateEngine(Element* el)	//去掉发动机
+{
+	FGModelLoader ModelLoader(this);
 
+	Debug(2);
+	ReadingEngine = false;
+	double FuelDensity = 6.0;
+
+	Name = "Propulsion Model: " ;
+	numSelectedFuelTanks = numFuelTanks;
+	numSelectedOxiTanks  = numOxiTanks;
+
+	ReadingEngine = true;
+	Element* engine_element = new Element("engine");
+
+
+	if (!ModelLoader.Open(engine_element)) return false;
+	Element* thruster_element =  new Element("thruster");
+	HaveTurbineEngine = true;
+
+	if (!IsBound) bind();
+	Element *element = new Element("turbine_engine");
+  Engines.push_back(
+    std::make_shared<FGTurbine>(FDMExec, element, numEngines, in)
+  ); //修改以适应语法
+
+	CalculateTankInertias();
+
+	unsigned int i;
+	for (i=0; i<Engines.size(); i++) {
+		Engines[i]->SetFuelDensity(FuelDensity);
+	}
+	return true;
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 SGPath FGPropulsion::FindFullPathName(const SGPath& path) const
 {
   SGPath name = FGModel::FindFullPathName(path);

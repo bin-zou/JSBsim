@@ -173,9 +173,9 @@ public:
       enumerators for the vector returned by this call are, eP=1, eQ=2, eR=3.
       units rad/sec^2
       @return The angular acceleration vector.
-  */
-  const FGColumnVector3& GetPQRidot(void) const {return vPQRidot;}
-  double GetPQRidot(int idx) const { return vPQRidot(idx); }
+//   */
+  const FGColumnVector3& GetPQRidot(void) const {return vPQRidot;} //by  bin
+//   double GetPQRidot(int idx) const { return vPQRidot(idx); }    //by  hua
 
   /** Retrieves a body frame acceleration component.
       Retrieves a body frame acceleration component. The acceleration returned

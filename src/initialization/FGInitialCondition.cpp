@@ -147,7 +147,7 @@ void FGInitialCondition::InitializeIC(void)
   lastSpeedSet = setvt;
   lastAltitudeSet = setasl;
   lastLatitudeSet = setgeoc;
-  enginesRunning = 0;
+   needTrim = 1;// by hua
   trimRequested = TrimMode::tNone;
 }
 

@@ -31,6 +31,8 @@
 #ifndef _SG_COMPILER_H
 #define _SG_COMPILER_H
 
+#define SG_LOG(type, level, message) (std::cout << message << std::endl)
+#define SG_USING_STD(X) using std::X
 /*
  * Helper macro SG_STRINGIZE:
  * Converts the parameter X to a string after macro replacement

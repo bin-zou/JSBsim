@@ -175,6 +175,10 @@ public:
     FGColumnVector3 GroundMoment;
     FGColumnVector3 ExternalMoment;
     FGColumnVector3 BuoyantMoment;
+
+    FGColumnVector3 addForce;//by hua
+	FGColumnVector3 addMoment;//自己添加，用于测试
+    FGMatrix33 Tw2b;
   } in;
 
 private:

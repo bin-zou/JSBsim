@@ -707,6 +707,7 @@ private:
   latitudeset lastLatitudeSet;
   unsigned int enginesRunning;
   int trimRequested;
+  int needTrim;
 
   FGFDMExec *fdmex;
   std::shared_ptr<FGAircraft> Aircraft;

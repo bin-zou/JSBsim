@@ -96,13 +96,15 @@ bool FGAircraft::Run(bool Holding)
 
   RunPreFunctions();
 
-  vForces = in.AeroForce;
+   vForces  = in.addForce;
+  vForces += in.AeroForce;
   vForces += in.PropForce;
   vForces += in.GroundForce;
   vForces += in.ExternalForce;
   vForces += in.BuoyantForce;
 
-  vMoments = in.AeroMoment;
+ vMoments  = in.addMoment;
+  vMoments += in.AeroMoment;
   vMoments += in.PropMoment;
   vMoments += in.GroundMoment;
   vMoments += in.ExternalMoment;

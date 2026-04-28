@@ -319,7 +319,12 @@ public:
   const struct Inputs& in;
 
   void ResetToIC(void);
-
+void bind(void);
+  //int Damage1() {return 1;}
+   //int Damage0() {return 0;}
+  //int Damage;
+  //int DamageState(void);
+  void SetLGearData(double data[]);		//yzq
 private:
   int GearNumber;
   static const FGMatrix33 Tb2s;
@@ -383,6 +388,7 @@ private:
   // been called if FGGroundReactions had been destroyed in the first place.
   FGGroundReactions* GroundReactions;
 
+  FGPropertyManager* PropertyManager;// by bin
   mutable bool useFCSGearPos;
 
   void ComputeBrakeForceCoefficient(void);

@@ -138,22 +138,31 @@ public:
   bool Run (void) override;
   void ResetPastStates(void) override;
 
-  // these may need to have the bool argument replaced with a double
-  /** This function fails the actuator to zero. The motion to zero
+   // these may need to have the bool argument replaced with a double		这些可能需要将bool参数替换为double
+  /** This function fails the actuator to zero. The motion to zero		此功能使执行器无法归零。 如果激活了零运动，则零运动将流过滞后，滞后和速率限制功能。
       will flow through the lag, hysteresis, and rate limiting
       functions if those are activated. */
-  void SetFailZero(bool set) {fail_zero = set;}
-  void SetFailHardover(bool set) {fail_hardover = set;}
-  void SetFailStuck(bool set) {fail_stuck = set;}
+  void SetFailZero(bool set) {fail_zero = set;}					//原输入无效，将input设置为0
+  void SetFailHardover(bool set) {fail_hardover = set;}			//Hardover 满舵		input改为舵面最大值（有符号+ -）
+  void SetFailStuck(bool set) {fail_stuck = set;}				//卡住失败			输出等于之前的输出量
 
   bool GetFailZero(void) const {return fail_zero;}
   bool GetFailHardover(void) const {return fail_hardover;}
   bool GetFailStuck(void) const {return fail_stuck;}
-  bool IsSaturated(void) const {return saturated;}
+  bool IsSaturated(void) const {return saturated;}				//饱和
   
+void SetActuatorData(double data[]); 
+  void FGActuator::SetActuatorInput(double input); 
+  //double FGActuator::GetActuatorInput(void); 
+  double FGActuator::GetActuatorOutput(void); 
+  double ActuatorInput;
+
 private:
   //double span;
   double bias;
+   double ratelimit;//yzq
+  double ratelimitincr;//yzq
+  double ratelimitdecr;//yzq
   FGParameter* rate_limit_incr;
   FGParameter* rate_limit_decr;
   double hysteresis_width;

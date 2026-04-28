@@ -38,14 +38,17 @@ INCLUDES
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
 
 #include "FGAccelerometer.h"
+#include "models/FGPropagate.h"
 #include "models/FGAccelerations.h"
 #include "models/FGMassBalance.h"
+#include "input_output/FGXMLElement.h"
 #include "models/FGFCS.h"
 
+#define DEG_TO_RAD 0.017453292519943295769236907684886				//度到弧度的转化
+#define FT_TO_M    0.3048                                           //英尺到米的转换
 using namespace std;
 
 namespace JSBSim {
-
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 CLASS IMPLEMENTATION
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
@@ -57,26 +60,58 @@ FGAccelerometer::FGAccelerometer(FGFCS* fcs, Element* element)
   Propagate = fcs->GetExec()->GetPropagate();
   Accelerations = fcs->GetExec()->GetAccelerations();
   MassBalance = fcs->GetExec()->GetMassBalance();
-
+  
   Element* location_element = element->FindElement("location");
-  if (location_element)
-    vLocation = location_element->FindElementTripletConvertTo("IN");
-  else {
-    XMLLogException err(element);
-    err << "No location given for accelerometer.\n";
-    throw err;
-  }
+  if (location_element) vLocation = location_element->FindElementTripletConvertTo("IN");
+ // else {cerr << "No location given for accelerometer. " << endl; exit(-1);}     yzq16
 
   vRadius = MassBalance->StructuralToBody(vLocation);
 
   Debug(0);
 }
-
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 FGAccelerometer::~FGAccelerometer()
 {
   Debug(1);
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGAccelerometer::SetAccelerometerAxis(char Axis) 
+{
+	  if (Axis == 'X' || Axis == 'x') {
+        axis = 1;
+      } else if (Axis == 'Y' || Axis == 'y') {
+        axis = 2;
+      } else if (Axis == 'Z' || Axis == 'z') {
+        axis = 3;
+      }else if (!Axis) {
+      std::cerr << "  Incorrect/no axis specified for this sensor; assuming X axis" << std::endl;
+	  axis = 1;}
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGAccelerometer::SetAccelerometerOrientation(double data[]) 
+{
+	vOrient(1) =  data[0] * DEG_TO_RAD;//DEG TO RAD滚转
+	vOrient(2) =  data[2] * DEG_TO_RAD;//俯仰
+	vOrient(3) = -data[1] * DEG_TO_RAD;//偏航，苏联系与欧美系偏航角反向，故加-
+
+	CalculateTransformMatrix();
+}
+
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+void FGAccelerometer::SetAccelerometerLocation(double data[]) 
+{
+
+	vLocation(1) =  data[0] * 3.2808399*12;//M TO IN
+	vLocation(2) = -data[2] * 3.2808399*12;
+	vLocation(3) =  data[1] * 3.2808399*12;
+
+	vRadius = MassBalance->StructuralToBody(vLocation);
+
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
