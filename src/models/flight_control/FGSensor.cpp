@@ -132,6 +132,45 @@ FGSensor::~FGSensor()
   Debug(1);
 }
 
+
+void FGSensor::SetSensorData(double data[],int intdata[]) 
+{
+	bias=data[0];
+	gain=data[1];
+	drift_rate=data[2];
+	lag=data[3];
+	double denom = 2.00 + dt*lag;                           
+    ca = dt*lag / denom;
+    cb = (2.00 - dt*lag) / denom;
+
+	bits=intdata[0];
+	divisions = (1<<bits);
+	min=data[4];
+	max=data[5];
+	span = max - min;         
+    granularity = span/divisions;
+
+	noise_variance=data[6];
+	if(intdata[1]==0)
+		DistributionType=eUniform;
+	else
+		DistributionType=eGaussian;
+	if(intdata[2]==0)
+		NoiseType=ePercent;
+	else
+		NoiseType=eAbsolute;
+
+	delay = data[7];
+
+	clipmax = data[8];
+	clipmin = data[9];
+}
+
+void FGSensor::SetSensorInput(double input) 
+{
+	SensorInput=input;
+}
+
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 double FGSensor::GetSensorOutput(void) 

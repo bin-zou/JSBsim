@@ -156,6 +156,9 @@ bool FGGroundReactions::Load(Element* document)
 
   PostLoad(document, FDMExec);
 
+  for (auto& gear: lGear)
+    gear->bind();
+
   return true;
 }
 
@@ -179,8 +182,6 @@ bool FGGroundReactions::Create(int n)  //2.11 yzq
     lGear[idx] = std::make_shared<FGLGear>(contact_element, FDMExec, num++, in);
 	pLGear[idx+1] = lGear[idx].get();
   }
-
-  for (unsigned int i=0; i<lGear.size();i++) lGear[i]->bind();
 
   //PostLoad(document, PropertyManager);
 

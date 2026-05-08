@@ -49,6 +49,7 @@ INCLUDES
 
 #include "FGFDMExec.h"
 #include "FGPropulsion.h"
+#include "input_output/FGXMLElement.h"
 #include "input_output/FGModelLoader.h"
 #include "input_output/FGLog.h"
 #include "models/FGMassBalance.h"
@@ -68,6 +69,35 @@ namespace JSBSim {
 
 extern short debug_lvl;
 
+namespace {
+
+Element* AddChild(Element* parent, Element* child)
+{
+  child->SetParent(parent);
+  parent->AddChildElement(child);
+  return child;
+}
+
+Element* AddValueElement(Element* parent, const string& name, const string& value)
+{
+  Element* child = AddChild(parent, new Element(name));
+  child->AddData(value);
+  return child;
+}
+
+Element* AddTripletElement(Element* parent, const string& name, const string& unit,
+                           const string& x, const string& y, const string& z)
+{
+  Element* child = AddChild(parent, new Element(name));
+  child->AddAttribute("unit", unit);
+  AddValueElement(child, "x", x);
+  AddValueElement(child, "y", y);
+  AddValueElement(child, "z", z);
+  return child;
+}
+
+}
+
 /*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 CLASS IMPLEMENTATION
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
@@ -77,6 +107,12 @@ FGPropulsion::FGPropulsion(FGFDMExec* exec) : FGModel(exec)
   Name = "FGPropulsion";
 
   ActiveEngine = -1; // -1: ALL, 0: Engine 1, 1: Engine 2 ...
+  numSelectedFuelTanks = numSelectedOxiTanks = 0;
+  numFuelTanks = numOxiTanks = 0;
+  numEngines = numTanks = 0;
+  IsBound = false;
+  HaveTurbineEngine = false;
+  ReadingEngine = false;
   tankJ.InitMatrix();
   DumpRate = 0.0;
   RefuelRate = 6000.0;
@@ -477,18 +513,22 @@ bool FGPropulsion::CreateEngine(Element* el)	//去掉发动机
 	numSelectedOxiTanks  = numOxiTanks;
 
 	ReadingEngine = true;
-	Element* engine_element = new Element("engine");
+	Element_ptr engine_element = new Element("engine");
 
 
 	if (!ModelLoader.Open(engine_element)) return false;
-	Element* thruster_element =  new Element("thruster");
+	Element* thruster_element = AddChild(engine_element, new Element("thruster"));
+	AddTripletElement(thruster_element, "location", "IN", "0.0", "0.0", "0.0");
+	AddTripletElement(thruster_element, "orient", "RAD", "0.0", "0.0", "0.0");
+	AddChild(thruster_element, new Element("direct"));
 	HaveTurbineEngine = true;
 
 	if (!IsBound) bind();
-	Element *element = new Element("turbine_engine");
-  Engines.push_back(
-    std::make_shared<FGTurbine>(FDMExec, element, numEngines, in)
-  ); //修改以适应语法
+	Element *element = AddChild(engine_element, new Element("turbine_engine"));
+	element->AddAttribute("name", "Turbine");
+	AddValueElement(element, "disable-thrust", "1");
+  Engines.push_back(make_shared<FGTurbine>(FDMExec, element, numEngines, in));
+  numEngines++;
 
 	CalculateTankInertias();
 

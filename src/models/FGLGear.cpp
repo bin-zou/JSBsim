@@ -77,7 +77,8 @@ FGLGear::FGLGear(Element* el, FGFDMExec* fdmex, int number, const struct Inputs&
   SteerAngle(0.0),
   Castered(false),
   StaticFriction(false),
-  eSteerType(stSteer)
+  eSteerType(stSteer),
+  PropertyManager(fdmex->GetPropertyManager().get())
 {
   kSpring = bDamp = bDampRebound = dynamicFCoeff = staticFCoeff = rollingFCoeff = maxSteerAngle = 0;
   isRetractable = false;
@@ -104,7 +105,7 @@ FGLGear::FGLGear(Element* el, FGFDMExec* fdmex, int number, const struct Inputs&
     dynamicFCoeff = 1.0;
   }
 
-  auto PropertyManager = fdmex->GetPropertyManager();
+  auto propertyManager = fdmex->GetPropertyManager();
 
   fStrutForce = 0;
   Element* strutForce = el->FindElement("strut_force");
@@ -171,7 +172,7 @@ FGLGear::FGLGear(Element* el, FGFDMExec* fdmex, int number, const struct Inputs&
   while (force_table) {
     string force_type = force_table->GetAttributeValue("name");
     if (force_type == "CORNERING_COEFF") {
-      ForceY_Table = new FGTable(PropertyManager, force_table);
+      ForceY_Table = new FGTable(propertyManager, force_table);
       break;
     } else {
       FGXMLLogging log(force_table, LogLevel::ERROR);
@@ -184,8 +185,8 @@ FGLGear::FGLGear(Element* el, FGFDMExec* fdmex, int number, const struct Inputs&
   if (element) vXYZn = element->FindElementTripletConvertTo("IN");
   else {
     XMLLogException err(el);
-    err << "\nNo location given for contact " << name << "\n";
-    throw err;
+    //err << "\nNo location given for contact " << name << "\n";
+    //throw err;
   }
   SetTransformType(FGForce::tCustom);
 
@@ -231,8 +232,6 @@ FGLGear::FGLGear(Element* el, FGFDMExec* fdmex, int number, const struct Inputs&
   Curvature = 1.03;
 
   ResetToIC();
-
-  bind(PropertyManager.get());
 
   Debug(0);
 }
@@ -341,6 +340,8 @@ void FGLGear::SetLGearData(double data[])		//yzq
   Curvature = 1.03;
   
   ResetToIC();
+
+  bind();
 
   Debug(0);
 }
@@ -876,8 +877,10 @@ void FGLGear::SetstaticFCoeff(double coeff)
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-void FGLGear::bind(FGPropertyManager* PropertyManager)
+void FGLGear::bind()
 {
+  if (IsBound) return;
+
   string property_name;
   string base_property_name;
 
@@ -957,6 +960,8 @@ void FGLGear::bind(FGPropertyManager* PropertyManager)
   PropertyManager->Tie( property_name.c_str(), &rollingFFactor);
   property_name = base_property_name + "/static-friction-factor";
   PropertyManager->Tie( property_name.c_str(), &staticFFactor);
+
+  IsBound = true;
 }
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

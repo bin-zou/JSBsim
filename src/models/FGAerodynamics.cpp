@@ -68,8 +68,8 @@ FGAerodynamics::FGAerodynamics(FGFDMExec* FDMExec) : FGModel(FDMExec)
   AxisIdx["Y"] = 1;
   AxisIdx["Z"] = 2;
 
-  forceAxisType = atNone;
-  momentAxisType = atNone;
+  forceAxisType = atBodyXYZ;//atNone;
+  momentAxisType = atBodyXYZ;//atNone;
 
   AeroFunctions = new AeroFunctionArray[6];
   AeroFunctionsAtCG = new AeroFunctionArray[6];

@@ -41,6 +41,7 @@ INCLUDES
 #include "models/FGFCS.h"
 #include "models/FGAccelerations.h"
 #include "input_output/FGXMLElement.h"
+
 #define DEG_TO_RAD 0.017453292519943295769236907684886				//度到弧度的转化
 #define RAD_TO_DEG 57.295779513082320876798154814105				//弧度到度的转化
 using namespace std;

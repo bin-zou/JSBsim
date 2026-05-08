@@ -148,10 +148,10 @@ public:
   int GetNoiseRandomSeed(void) const;
   void SetNoiseRandomSeed(int seed);
 
-   double FGSensor::GetSensorOutput(void); //by bin
-   void FGSensor::SetSensorData(double data[],int data1[]);
-   
+   double FGSensor::GetSensorOutput(void); //by bin  TODO: 补充
   void FGSensor::SetSensorInput(double input) ;
+   
+  void FGSensor::SetSensorData(double data[],int intdata[]) ;
 
   double SensorInput;
   bool Run (void) override;

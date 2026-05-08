@@ -78,6 +78,7 @@ FGTurbine::FGTurbine(FGFDMExec* exec, Element *el, int engine_number, struct Inp
   InjectionTimer = InjWaterNorm = 0.0;
   EPR = 1.0;
   disableWindmill = false;
+  disableThrust = false;
   ThrottlePos = 0.0;
 
   Load(exec, el);
@@ -163,6 +164,8 @@ void FGTurbine::Calculate(void)
     case tpTrim:   thrust = Trim(); break;
     default: thrust = Off();
   }
+
+  if (disableThrust) thrust = 0.0;
 
   LoadThrusterInputs();
   Thruster->Calculate(thrust); // allow thruster to modify thrust (i.e. reversing)
@@ -480,12 +483,23 @@ bool FGTurbine::Load(FGFDMExec* exec, Element *el)
     InjN2increment = el->FindElementValueAsNumber("injection-N2-inc");
   if (el->FindElement("disable-windmill"))
     disableWindmill = el->FindElementValueAsBoolean("disable-windmill");
+  if (el->FindElement("disable-thrust"))
+    disableThrust = el->FindElementValueAsBoolean("disable-thrust");
   string property_prefix = CreateIndexedPropertyName("propulsion/engine", EngineNumber);
 
   IdleThrustLookup = GetPreFunction(property_prefix+"/IdleThrust");
   MilThrustLookup = GetPreFunction(property_prefix+"/MilThrust");
   MaxThrustLookup = GetPreFunction(property_prefix+"/AugThrust");
   InjectionLookup = GetPreFunction(property_prefix+"/Injection");
+
+  if (!IdleThrustLookup)
+    IdleThrustLookup = std::make_shared<FGRealValue>(0.0);
+  if (!MilThrustLookup)
+    MilThrustLookup = std::make_shared<FGRealValue>(1.0);
+  if (!MaxThrustLookup)
+    MaxThrustLookup = std::make_shared<FGRealValue>(1.0);
+  if (!InjectionLookup)
+    InjectionLookup = std::make_shared<FGRealValue>(1.0);
 
   JSBSim::Element* tsfcElement = el->FindElement("tsfc");
   if (tsfcElement) {

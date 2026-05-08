@@ -311,9 +311,6 @@
     <ClCompile Include="src\GeographicLib\Math.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\JSBSim.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\initialization\FGLinearization.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

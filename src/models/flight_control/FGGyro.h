@@ -118,7 +118,7 @@ private:
   std::shared_ptr<FGAccelerations> Accelerations;//以新的语法类型定义函数
   FGColumnVector3 Rates;
   FGColumnVector3 vRates;
-  void CalculateTransformMatrix(void);
+
 
   void Debug(int from) override;
 };

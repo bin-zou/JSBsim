@@ -277,6 +277,7 @@ private:
   bool Reversed;
   bool Cutoff;
   bool disableWindmill;    ///< flag to disable windmilling of engine in Off phase
+  bool disableThrust;      ///< flag to force this engine to output zero thrust
   int Injected;            ///< = 1 if water injection installed
   int Ignition;
   int Augmented;           ///< = 1 if augmentation installed
@@ -305,10 +306,10 @@ private:
   double Seize(void);
   double Trim();
 
-  std::shared_ptr<FGFunction> IdleThrustLookup;
-  std::shared_ptr<FGFunction> MilThrustLookup;
-  std::shared_ptr<FGFunction> MaxThrustLookup;
-  std::shared_ptr<FGFunction> InjectionLookup;
+  std::shared_ptr<FGParameter> IdleThrustLookup;
+  std::shared_ptr<FGParameter> MilThrustLookup;
+  std::shared_ptr<FGParameter> MaxThrustLookup;
+  std::shared_ptr<FGParameter> InjectionLookup;
   FGFDMExec *FDMExec;
   std::shared_ptr<FGParameter> N1SpoolUp;
   std::shared_ptr<FGParameter> N1SpoolDown;

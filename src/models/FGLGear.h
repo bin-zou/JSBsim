@@ -389,6 +389,7 @@ private:
   FGGroundReactions* GroundReactions;
 
   FGPropertyManager* PropertyManager;// by bin
+  bool IsBound;
   mutable bool useFCSGearPos;
 
   void ComputeBrakeForceCoefficient(void);
@@ -406,7 +407,6 @@ private:
   void ReportTakeoffOrLanding(void);
   void Report(ReportType rt);
   void Debug(int from);
-  void bind(FGPropertyManager* pm);
 };
 }
 

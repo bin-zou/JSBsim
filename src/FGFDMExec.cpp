@@ -1385,13 +1385,13 @@ void FGFDMExec::DoTrim(int mode)
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-// void FGFDMExec::DoLinearization(int)
-// {
-//   double dt0 = this->GetDeltaT();
-//   FGLinearization lin(this);
-//   lin.WriteScicoslab();
-//   this->Setdt(dt0);
-// }
+void FGFDMExec::DoLinearization(int)
+{
+  // double dt0 = this->GetDeltaT();
+  // FGLinearization lin(this);
+  // lin.WriteScicoslab();
+  // this->Setdt(dt0);
+}
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

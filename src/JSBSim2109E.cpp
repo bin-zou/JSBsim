@@ -1993,14 +1993,7 @@ void main()
 	JSB_SimReset();
 
 
-
-	//JSB_CreateLGear(3);
-
 	AircraftGearStruct gear = {0};
-	//LGear.spring_coeff = 1800;
-	//LGear.brake_group = 6;
-	//LGear.damping_coeff = 600;
-	//LGear.dynamic_friction = 0.5;
 
 	gear.LocationF[0] = 1.715;//-2.0110;
 	gear.LocationF[1] = -1.3193;//-1.0235;
@@ -2022,51 +2015,6 @@ void main()
 	//LGear.rolling_friction = 0.02;
 	//LGear.static_friction = 0.8;
 	JSB_GreateAircraftGear(gear);
-
-	//LGearStruct LGear2 = {0};
-
-	//LGear2.spring_coeff = 5400;
-	//LGear2.brake_group = 1;
-	//LGear2.damping_coeff = 1600;
-	//LGear2.dynamic_friction = 0.5;
-
-
-	//LGear2.Location[0] = 3.173;//0.2286;
-	//LGear2.Location[1] = -1.3193;//-1.07;
-	//LGear2.Location[2] = 1.389;//0.841;
-
-	//LGear.Orientation[0] = 0.0;
-	//LGear.Orientation[1] = 45.0*DEG_TO_RAD;
-	//LGear.Orientation[2] = 0.0;
-
-	//LGear2.max_steer = 0;
-	//LGear2.rolling_friction = 0.02;
-	//LGear2.static_friction = 0.8;
-	//JSB_SetLGear(2,LGear2);
-
-
-	//LGearStruct LGear3 = {0};
-
-	//LGear3.spring_coeff = 5400;
-	//LGear3.brake_group = 2;
-	//LGear3.damping_coeff = 1600;
-	//LGear3.dynamic_friction = 0.5;
-	//LGear3.Location[0] = 9;
-	//LGear3.Location[1] = 33.1102362;
-	//LGear3.Location[2] = -42.1259843;
-	
-	//LGear3.Location[0] = 3.173;//0.2286;
-	//LGear3.Location[1] = -1.3193;//-1.07;
-	//LGear3.Location[2] = -1.389;//-0.841;
-
-	//LGear3.Orientation[0] = 0.0;
-	//LGear3.Orientation[1] = 45.0*DEG_TO_RAD;
-	//LGear3.Orientation[2] = 0.0;
-
-	//LGear3.max_steer = 0;
-	//LGear3.rolling_friction = 0.02;
-	//LGear3.static_friction = 0.8;
-	//JSB_SetLGear(3,LGear3);
 
 
 	JSB_SimReset();
@@ -2103,127 +2051,11 @@ void main()
 	U.LGearBrk = 0.5;
 	U.RGearBrk = 0.5;
 
-//	JSB_SetWindVelocity(1.414,180,6);				//设置常值风
-	//gust(0)=-Winds->GetTotalWindNED(2)*FT_TO_M;		    //常值东风
-	//gust(1)=-Winds->GetTotalWindNED(1)*FT_TO_M;			//北风
-	//gust(2)= Winds->GetTotalWindNED(3)*FT_TO_M;			//天向风
-
-
-	//JSB_SetTurbulence(2);						//设置紊流
-
-	//JSB_SetGustInBody(1,1,1,2,3);				//设置阵风
-	//JSB_SetGustInWind(1.0,1.0,2.0,3.0,1.0);
-	//JSB_SetGustInENU(1.0,1.0,1.0,3.0,2.0);
-	//JSB_SetGust(1.0,1.0,sqrt(2.0),45,2.0);
-
-
-	//FGColumnVector3  wind;
-	//wind(0)=Winds->GetTotalWindNED(0);
-	//wind(1)=Winds->GetTotalWindNED(1);
-	//wind(2)=Winds->GetTotalWindNED(2);
-	//
-	//FGColumnVector3 gust;
-
-	//MagSensorStruct magSensor={0};
-	//magSensor.Location[0]=0.1;
-	//magSensor.magMx.bias = 0.5;
-	//magSensor.Orientation[0]=1.0;
-
-	//JSB_SetMagnetometer(magSensor);			
-
-	//double psi_mag = 0.0;
-
-
-	//ActuatorCharaStruct ActuatorChara1={0};
-	//ActuatorChara1.delay_time = 0.1;
-
-
-	//JSB_CreateActuator(1);
-	//JSB_SetActuatorAttr(1,ActuatorChara1);   
-
-	//ActuatorCharaStruct ActuatorChara2={0};
-	//ActuatorChara2.delay_time = 0.2;
-	//
-	//JSB_CreateActuator(2);
-	//JSB_SetActuatorAttr(2,ActuatorChara2);   
-
-
-	//double actuator1=0.0, actuator2=0.0;
-
-	//double input=0.0,output=0.0,output2=0.0;
-
-	//SensorCharaStruct Sensor1 = {0};
-	//Sensor1.lag = 10.0;
-
-	//JSB_CreateSensor(1);
-	//JSB_SetSensorAttr(1,Sensor1);
-
-	//SensorCharaStruct Sensor2 = {0};
-	//Sensor2.lag = 20.0;
-
-	//JSB_CreateSensor(2);
-	//JSB_SetSensorAttr(2,Sensor2);
-
-
-	//MagSensorStruct magSensor={0};
-	//magSensor.magMx.bias = 1000.0;
-
-
-	//JSB_CreateMagnetometer();
-	//JSB_SetMagnetometerAttr( magSensor);
-	//double psi_mag=0.0,psi=0.0,magvar=0.0;
-
-
-
-	//AccelerSensorStruct accelerSensor={0};
-	//accelerSensor.Orientation[1] = 1.0; 
-	//accelerSensor.accelerAx.bias = 1.0;
-	//accelerSensor.accelerAy.bias = 2.0;
-	//accelerSensor.accelerAz.bias = 3.0;
-	//
-	//JSB_CreateAccelerometer();
-	//JSB_SetAccelerometerAttr(accelerSensor);    
-	//double Ax=0.0,Ay=0.0,Az=0.0;
-
-	//AccelGyroSensorStruct accelgyroSensor={0};
-	//accelgyroSensor.gyrodWx.bias = 1.0;
-	//accelgyroSensor.gyrodWy.bias = 2.0;
-	//accelgyroSensor.gyrodWz.bias = 3.0;
-
-	//accelgyroSensor.Orientation[0]=0.0*RAD_TO_DEG;
-	//accelgyroSensor.Orientation[1]=0.0*RAD_TO_DEG;
-	//accelgyroSensor.Orientation[2]=0.0*RAD_TO_DEG;
-
-	//JSB_CreateAccelGyro();
-	//JSB_SetAccelGyroAttr(accelgyroSensor);
-
-	//double dWx,dWy,dWz;
-	//dWx = 0.0;
-	//dWy = 0.0;
-	//dWz = 0.0;
-	//
-	//double dWx1,dWy1,dWz1;
-	//dWx1 = 0.0;
-	//dWy1 = 0.0;
-	//dWz1 = 0.0;
-	
-	//SensorCharaStruct Sensor2 = {0};
-	//Sensor2.delay = 0.02;
-	//JSB_SetSensor(2,Sensor2,&input);
-
-//	double turbmag=0.0;
-//	turbmag=Winds->GetTurbMagnitude();
-	//Aircraft->SetWingArea(10);
-
-//	U.RGearBrk = 0.45;
-//	U.LGearBrk = 0.45;		
-	
-//	double input=0.0;
-
 	double Force0[3]={0};
 	double Force1[3]={0};
 	double Force2[3]={0};
-	
+  double Thrust = 0;
+
 	AircraftModelGearState G={0};
 
 	for(int i =0; i<1000;i++)
@@ -2234,77 +2066,17 @@ void main()
 		JSB_GetModelAircraftGearState(&G0);
 		JSB_GetModelDerivative(&D0);
 
-		//actuator1 = JSB_GetActuatorOut(1);
-		//actuator2 = JSB_GetActuatorOut(2);
-
-		//output = JSB_GetSensorOut(1);
-		//output2 = JSB_GetSensorOut(2);
-
 		JSB_GetModelAircraftGearState( &G);
 
 		JSB_GetForceAtContact( 0,Force0);  
 		JSB_GetForceAtContact( 1,Force1); 
-		JSB_GetForceAtContact( 2,Force2); 
+		JSB_GetForceAtContact( 2,Force2);
+
+    Thrust = FDMExec->GetPropulsion()->GetEngine(0)->GetThrust();
 
 		printf("t=%.3f\t 前支撑力=%.4f\t  阻力=%.4f\t  侧力=%.4f\n",time,G.ContactForceF[0],G.ContactForceF[1],G.ContactForceF[2]);
 		printf("t=%.3f\t 左支撑力=%.4f\t  阻力=%.4f\t  侧力=%.4f\n",time,G.ContactForceL[0],G.ContactForceL[1],G.ContactForceL[2]);
 		printf("t=%.3f\t 右支撑力=%.4f\t  阻力=%.4f\t  侧力=%.4f\n\n",time,G.ContactForceR[0],G.ContactForceR[1],G.ContactForceR[2]);
-
-		//JSB_GetMagnetometerOut(&psi_mag,&magvar);  
-
-		//JSB_GetAccelerometerOut(&Ax,&Ay,&Az);
-
-		
-		//JSB_GetAccelGyroOut(&dWx,&dWy,&dWz);
-
-		//dWx1 =  Accelerations->GetPQRdot(1);
-		//dWz1 =  Accelerations->GetPQRdot(2);
-		//dWy1 = -Accelerations->GetPQRdot(3);
-
-		//gust(0)=-Winds->GetTotalWindNED(2)*FT_TO_M;		    //常值东风
-		//gust(1)=-Winds->GetTotalWindNED(1)*FT_TO_M;			//北风
-		//gust(2)= Winds->GetTotalWindNED(3)*FT_TO_M;			//天向风
-
-		//gust(0)=Winds->GetTotalWindNED(1)*FT_TO_M;		//body gust wind
-		//gust(1)=-Winds->GetTotalWindNED(3)*FT_TO_M;
-		//gust(2)=Winds->GetTotalWindNED(2)*FT_TO_M;
-
-		//gust(0)=Winds->GetTotalWindNED(1)*FT_TO_M;			//气流系阵风
-		//gust(1)=Winds->GetTotalWindNED(2)*FT_TO_M;
-		//gust(2)=Winds->GetTotalWindNED(3)*FT_TO_M;
-
-		//gust(0)=-Winds->GetTotalWindNED(2)*FT_TO_M;			//东北天系阵风
-		//gust(1)=-Winds->GetTotalWindNED(1)*FT_TO_M;
-		//gust(2)= Winds->GetTotalWindNED(3)*FT_TO_M;
-	
-		//gust(0)=Winds->GetTotalWindNED(1)*FT_TO_M;			//东北天系阵风
-		//gust(1)=Winds->GetTotalWindNED(2)*FT_TO_M;
-		//gust(2)=Winds->GetTotalWindNED(3)*FT_TO_M;
-
-		//	if(i==25)
-		//	JSB_SetTurbulence(0);
-		//JSB_SetGust(0,0,0);
-		//turbmag=Winds->GetTurbMagnitude()*FT_TO_M;
-	//	printf("t=%.3f\t h=%.2f\t Vt=%.2f\t theta=%.2f\t psi=%.4f\n",time,Y0.Altitude,Y0.Vt,Y0.Theta_euler,turbmag);
-		//printf("t=%.3f\t h=%.2f\t Vt=%.2f\t gust(0)=%.2f\t gust(1)=%.2f\t gust(2)=%.4f\n",time,Y0.Altitude,Y0.Vt,gust(0),gust(1),gust(2));
-
-
-		//printf("t=%.3f\t input=%.4f\t  act1=%.4f\t  act2=%.4f\n",time,input,actuator1,actuator2);
-//		printf("t=%.3f\t input=%.4f\t  act1=%.4f\t  act2=%.4f\n",time,input,output,output2);
-
-
-		//JSB_GetMagnetometerOut(&psi_mag);  
-
-		//printf("t=%.3f\t  mag_psi=%.4f\t  psi=%.4f\t  h=%.4f\t  Vd=%.4f\t  Vt=%.4f\t\n",time,psi_mag,Y0.Psi_euler,Y0.Altitude,Y0.Vd,Y0.Vt);
-
-		//printf("t=%.3f\t mag_psi=%.4f\t  psi=%.4f\t  magvar=%.4f\n",time,psi_mag,Y0.Psi_euler,magvar);
-
-		//printf("t=%.3f\t dWx=%.4f\t  dWy=%.4f\t  dWz=%.4f\t  Y0.Ax_body=%.4f\t  Y0.Ay_body=%.4f\t  Y0.Az_body=%.4f\n",time,dWx,dWy,dWz,D0.Wx_dot_body,D0.Wy_dot_body,D0.Wz_dot_body);
-		//printf("t=%.3f\t Ax=%.4f\t  Ay=%.4f\t  Az=%.4f\t  Y0.Ax_body=%.4f\t  Y0.Ay_body=%.4f\t  Y0.Az_body=%.4f\n",time,Ax,Ay,Az,Y0.Ax_body,Y0.Ay_body,Y0.Az_body);
-
-
-		//printf("t=%.3f\t  dWx=%.4f\t  dWx_gyro=%.4f\t   dWy=%.4f\t  dWy_gyro=%.4f\t  dWz=%.4f\t  dWz_gyro=%.4f\n",time,dWx1,dWx,dWy1,dWy,dWz1,dWz);
-
 
 		fprintf(fp,"%6.3f\t",time); //1
 		fprintf(fp,"%6.3f\t%6.3f\t%6.3f\t",G.ContactForceF[0],G.ContactForceF[1],G.ContactForceF[2]);
